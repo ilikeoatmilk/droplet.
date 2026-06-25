@@ -14,6 +14,8 @@ final class SpotifyWebAPI: NSObject {
     private let refreshTokenKey = "spotify.refresh_token"
     private let expiryKey = "spotify.token_expiry"
 
+    private var presentationAnchorWindow: ASPresentationAnchor?
+
     var accessToken: String? {
         get async {
             if let expiry = tokenExpiry, expiry > Date() {
@@ -36,6 +38,7 @@ final class SpotifyWebAPI: NSObject {
     // MARK: - OAuth2 PKCE
 
     func authenticate(presentationAnchor: ASPresentationAnchor) async throws {
+        self.presentationAnchorWindow = presentationAnchor
         let verifier = makeCodeVerifier()
         let challenge = makeCodeChallenge(from: verifier)
 
@@ -144,7 +147,7 @@ final class SpotifyWebAPI: NSObject {
 }
 
 extension SpotifyWebAPI: ASWebAuthenticationPresentationContextProviding {
-    nonisolated func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
-        NSApplication.shared.windows.first ?? ASPresentationAnchor()
+    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        presentationAnchorWindow ?? NSApplication.shared.windows.first ?? ASPresentationAnchor()
     }
 }
