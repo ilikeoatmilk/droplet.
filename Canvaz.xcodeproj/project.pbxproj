@@ -1,0 +1,438 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2359E4E43B1FC21083C6A45B /* StatusBarController.swift */; };
+		1C6E0D59B33E20B672ABB610 /* CanvazTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365E0A20B6ACE28920EEB55E /* CanvazTests.swift */; };
+		678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F999CB51B75878501B2A8B77 /* CanvazApp.swift */; };
+		7ACD154E11CFE818363402CF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5284419290E5CB001ADACA6E /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		82D79A4276ED0FCBCF5101E9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 046ED71E8D089FAE1316BDF2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FF492304E853E5F458C6B62A;
+			remoteInfo = Canvaz;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2359E4E43B1FC21083C6A45B /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
+		348D769255449B2BCF067E3B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		365E0A20B6ACE28920EEB55E /* CanvazTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvazTests.swift; sourceTree = "<group>"; };
+		3A48C01AA20ACC02DC010FEA /* Canvaz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Canvaz.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5284419290E5CB001ADACA6E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		946B4F5E49EC8809766E39C8 /* CanvazTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CanvazTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B9F049BB875888AD9566B84B /* Canvaz.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Canvaz.entitlements; sourceTree = "<group>"; };
+		F999CB51B75878501B2A8B77 /* CanvazApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvazApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2E198F505671208C3D0DE898 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3A48C01AA20ACC02DC010FEA /* Canvaz.app */,
+				946B4F5E49EC8809766E39C8 /* CanvazTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6416B5422C1CB6F1DFEEB5E7 /* Canvaz */ = {
+			isa = PBXGroup;
+			children = (
+				7E1C7DBCE6279792D98805A8 /* App */,
+				E50F1ED3DD8ED9D664A20A35 /* MenuBar */,
+				5284419290E5CB001ADACA6E /* Assets.xcassets */,
+			);
+			path = Canvaz;
+			sourceTree = "<group>";
+		};
+		744B36836884A747F609A3D4 = {
+			isa = PBXGroup;
+			children = (
+				6416B5422C1CB6F1DFEEB5E7 /* Canvaz */,
+				8E2E53396C862B6A784C9AE6 /* CanvazTests */,
+				2E198F505671208C3D0DE898 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7E1C7DBCE6279792D98805A8 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B9F049BB875888AD9566B84B /* Canvaz.entitlements */,
+				F999CB51B75878501B2A8B77 /* CanvazApp.swift */,
+				348D769255449B2BCF067E3B /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8E2E53396C862B6A784C9AE6 /* CanvazTests */ = {
+			isa = PBXGroup;
+			children = (
+				365E0A20B6ACE28920EEB55E /* CanvazTests.swift */,
+			);
+			path = CanvazTests;
+			sourceTree = "<group>";
+		};
+		E50F1ED3DD8ED9D664A20A35 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				2359E4E43B1FC21083C6A45B /* StatusBarController.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		69F9C28AF3DA1D0B0F870B11 /* CanvazTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D4A4CE6C2F97D44073496172 /* Build configuration list for PBXNativeTarget "CanvazTests" */;
+			buildPhases = (
+				905CB022D0F45AF71C8C242E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3E107C2635298402A408E51A /* PBXTargetDependency */,
+			);
+			name = CanvazTests;
+			packageProductDependencies = (
+			);
+			productName = CanvazTests;
+			productReference = 946B4F5E49EC8809766E39C8 /* CanvazTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FF492304E853E5F458C6B62A /* Canvaz */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE3E7401B5C0A6FD389A62C2 /* Build configuration list for PBXNativeTarget "Canvaz" */;
+			buildPhases = (
+				D671309B8EE03E99C4EDEC76 /* Sources */,
+				CAC38BDC2F7E9DEDF386FB0D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Canvaz;
+			packageProductDependencies = (
+			);
+			productName = Canvaz;
+			productReference = 3A48C01AA20ACC02DC010FEA /* Canvaz.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		046ED71E8D089FAE1316BDF2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					69F9C28AF3DA1D0B0F870B11 = {
+						DevelopmentTeam = "";
+					};
+					FF492304E853E5F458C6B62A = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 83D6776D61F47733E58C2805 /* Build configuration list for PBXProject "Canvaz" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 744B36836884A747F609A3D4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2E198F505671208C3D0DE898 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FF492304E853E5F458C6B62A /* Canvaz */,
+				69F9C28AF3DA1D0B0F870B11 /* CanvazTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CAC38BDC2F7E9DEDF386FB0D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7ACD154E11CFE818363402CF /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		905CB022D0F45AF71C8C242E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C6E0D59B33E20B672ABB610 /* CanvazTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D671309B8EE03E99C4EDEC76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */,
+				1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3E107C2635298402A408E51A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FF492304E853E5F458C6B62A /* Canvaz */;
+			targetProxy = 82D79A4276ED0FCBCF5101E9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00585F128C107F07ECB6D840 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Canvaz/App/Canvaz.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Canvaz/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aiden.canvaz;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		0F775F0BCF846A734763E6F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aiden.canvaz.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Canvaz.app/Contents/MacOS/Canvaz";
+			};
+			name = Release;
+		};
+		16548DD02B0DF4023AD35AF5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9DB80BF374E9159DD86D15C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9F0D9BA78FC125B22129FBEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aiden.canvaz.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Canvaz.app/Contents/MacOS/Canvaz";
+			};
+			name = Debug;
+		};
+		EFB36F2654B98281DEC23F51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Canvaz/App/Canvaz.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Canvaz/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aiden.canvaz;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		83D6776D61F47733E58C2805 /* Build configuration list for PBXProject "Canvaz" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				16548DD02B0DF4023AD35AF5 /* Debug */,
+				9DB80BF374E9159DD86D15C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AE3E7401B5C0A6FD389A62C2 /* Build configuration list for PBXNativeTarget "Canvaz" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00585F128C107F07ECB6D840 /* Debug */,
+				EFB36F2654B98281DEC23F51 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D4A4CE6C2F97D44073496172 /* Build configuration list for PBXNativeTarget "CanvazTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9F0D9BA78FC125B22129FBEB /* Debug */,
+				0F775F0BCF846A734763E6F5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 046ED71E8D089FAE1316BDF2 /* Project object */;
+}
