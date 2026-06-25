@@ -60,5 +60,15 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aiden.canvaz.tests
         DEVELOPMENT_TEAM: ""
+        GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: Canvaz
+
+schemes:
+  CanvazTests:
+    build:
+      targets:
+        CanvazTests: test
+    test:
+      targets:
+        - CanvazTests

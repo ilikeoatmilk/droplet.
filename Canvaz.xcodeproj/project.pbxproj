@@ -9,8 +9,10 @@
 /* Begin PBXBuildFile section */
 		1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2359E4E43B1FC21083C6A45B /* StatusBarController.swift */; };
 		1C6E0D59B33E20B672ABB610 /* CanvazTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365E0A20B6ACE28920EEB55E /* CanvazTests.swift */; };
+		4A9939F8CDB9B7B9F8C2A80C /* PlayerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64E7432410CEEABE23AC96E /* PlayerState.swift */; };
 		678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F999CB51B75878501B2A8B77 /* CanvazApp.swift */; };
 		7ACD154E11CFE818363402CF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5284419290E5CB001ADACA6E /* Assets.xcassets */; };
+		DF7CE41508238F960684CB0C /* PlayerStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F24D731A55A8C921957B2F0F /* PlayerStateTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -31,10 +33,20 @@
 		5284419290E5CB001ADACA6E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		946B4F5E49EC8809766E39C8 /* CanvazTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CanvazTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9F049BB875888AD9566B84B /* Canvaz.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Canvaz.entitlements; sourceTree = "<group>"; };
+		C64E7432410CEEABE23AC96E /* PlayerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerState.swift; sourceTree = "<group>"; };
+		F24D731A55A8C921957B2F0F /* PlayerStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerStateTests.swift; sourceTree = "<group>"; };
 		F999CB51B75878501B2A8B77 /* CanvazApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvazApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		0573CE1A479EB9B66A4C8140 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				C64E7432410CEEABE23AC96E /* PlayerState.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
 		2E198F505671208C3D0DE898 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -49,6 +61,7 @@
 			children = (
 				7E1C7DBCE6279792D98805A8 /* App */,
 				E50F1ED3DD8ED9D664A20A35 /* MenuBar */,
+				0573CE1A479EB9B66A4C8140 /* Player */,
 				5284419290E5CB001ADACA6E /* Assets.xcassets */,
 			);
 			path = Canvaz;
@@ -77,6 +90,7 @@
 			isa = PBXGroup;
 			children = (
 				365E0A20B6ACE28920EEB55E /* CanvazTests.swift */,
+				F24D731A55A8C921957B2F0F /* PlayerStateTests.swift */,
 			);
 			path = CanvazTests;
 			sourceTree = "<group>";
@@ -182,6 +196,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1C6E0D59B33E20B672ABB610 /* CanvazTests.swift in Sources */,
+				DF7CE41508238F960684CB0C /* PlayerStateTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -190,6 +205,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */,
+				4A9939F8CDB9B7B9F8C2A80C /* PlayerState.swift in Sources */,
 				1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -230,6 +246,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -371,6 +388,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
