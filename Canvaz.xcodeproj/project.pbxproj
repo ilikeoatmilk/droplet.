@@ -8,8 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		0DA6A189FDD5D0012EF6A227 /* CanvasPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C14AB9D9F50072E7092D0D /* CanvasPlayerView.swift */; };
+		12C9DBF512F4E4EC64792669 /* CinematicPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4E3E908CE166993A8C6D7A0 /* CinematicPlayerView.swift */; };
 		1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2359E4E43B1FC21083C6A45B /* StatusBarController.swift */; };
 		1C6E0D59B33E20B672ABB610 /* CanvazTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365E0A20B6ACE28920EEB55E /* CanvazTests.swift */; };
+		375D704E5AA90752E8F8F1DF /* CompactPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92F6F4D7EC15F99CF08203A9 /* CompactPlayerView.swift */; };
 		3D730256483BDFCD0FA73DA5 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF39128C146E57E02854A0D3 /* KeychainHelper.swift */; };
 		4A9939F8CDB9B7B9F8C2A80C /* PlayerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64E7432410CEEABE23AC96E /* PlayerState.swift */; };
 		4F0E920B0C2503994D955C7F /* SpotifyAppleScriptBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76BD28F9416B7762FF06504E /* SpotifyAppleScriptBridge.swift */; };
@@ -47,8 +49,10 @@
 		52A30B3EB8F095D66DBEA9FF /* CanvasService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasService.swift; sourceTree = "<group>"; };
 		5C7B23A2A207684DE3FBE0E0 /* SpotifyWebAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyWebAPI.swift; sourceTree = "<group>"; };
 		76BD28F9416B7762FF06504E /* SpotifyAppleScriptBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyAppleScriptBridge.swift; sourceTree = "<group>"; };
+		92F6F4D7EC15F99CF08203A9 /* CompactPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactPlayerView.swift; sourceTree = "<group>"; };
 		946B4F5E49EC8809766E39C8 /* CanvazTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CanvazTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9F049BB875888AD9566B84B /* Canvaz.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Canvaz.entitlements; sourceTree = "<group>"; };
+		C4E3E908CE166993A8C6D7A0 /* CinematicPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CinematicPlayerView.swift; sourceTree = "<group>"; };
 		C4EB545868B22A9F2E95B3FD /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
 		C64E7432410CEEABE23AC96E /* PlayerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerState.swift; sourceTree = "<group>"; };
 		C8BF61024F9B558720ECC86D /* ColorExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtractorTests.swift; sourceTree = "<group>"; };
@@ -83,6 +87,8 @@
 		62B3CE73A531F31987C74C8E /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				C4E3E908CE166993A8C6D7A0 /* CinematicPlayerView.swift */,
+				92F6F4D7EC15F99CF08203A9 /* CompactPlayerView.swift */,
 				C4EB545868B22A9F2E95B3FD /* ControlsView.swift */,
 				D6A3D8CD48E57C0D7F8B309F /* TrackInfoView.swift */,
 			);
@@ -267,7 +273,9 @@
 				0DA6A189FDD5D0012EF6A227 /* CanvasPlayerView.swift in Sources */,
 				9A202BCE243352AE7DFC91FD /* CanvasService.swift in Sources */,
 				678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */,
+				12C9DBF512F4E4EC64792669 /* CinematicPlayerView.swift in Sources */,
 				A84997F716F06DD48B74D2FC /* ColorExtractor.swift in Sources */,
+				375D704E5AA90752E8F8F1DF /* CompactPlayerView.swift in Sources */,
 				73D0B5E1F0651DBB94A15415 /* ControlsView.swift in Sources */,
 				3D730256483BDFCD0FA73DA5 /* KeychainHelper.swift in Sources */,
 				4A9939F8CDB9B7B9F8C2A80C /* PlayerState.swift in Sources */,
