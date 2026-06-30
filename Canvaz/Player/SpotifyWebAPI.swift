@@ -59,11 +59,18 @@ final class SpotifyWebAPI: NSObject {
                 callbackURLScheme: "canvaz"
             ) { [weak self] url, error in
                 self?.authSession = nil
-                if let error { cont.resume(throwing: error) }
-                else if let url { cont.resume(returning: url) }
+                if let error {
+                    cont.resume(throwing: error)
+                } else if let url {
+                    cont.resume(returning: url)
+                } else {
+                    cont.resume(throwing: URLError(.unknown))
+                }
             }
             session.presentationContextProvider = self
-            session.prefersEphemeralWebBrowserSession = false
+            // true = skip the "canvaz.app wants to use..." permission sheet.
+            // That sheet requires a real visible window; menu bar apps don't have one.
+            session.prefersEphemeralWebBrowserSession = true
             authSession = session  // retain so ARC doesn't release it mid-auth
             session.start()
         }

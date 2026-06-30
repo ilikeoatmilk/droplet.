@@ -212,16 +212,20 @@ final class StatusBarController {
     }
 
     @objc private func connectSpotify() {
-        // LSUIElement apps have no regular windows; create a minimal off-screen anchor
+        // ASWebAuthenticationSession needs a real visible window as its anchor.
+        // LSUIElement apps have none, so we create one just for the auth flow.
         let anchor = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 1, height: 1),
-            styleMask: [],
+            contentRect: NSRect(x: 0, y: 0, width: 400, height: 300),
+            styleMask: [.titled, .closable],
             backing: .buffered,
             defer: false
         )
+        anchor.title = "Connect Spotify"
+        anchor.center()
         anchor.makeKeyAndOrderFront(nil)
         Task {
             try? await webAPI.authenticate(presentationAnchor: anchor)
+            anchor.close()
         }
     }
 
