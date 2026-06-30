@@ -6,9 +6,7 @@ struct CanvasPlayerView: NSViewRepresentable {
     var canvasURL: URL?
     var artworkURL: URL?
 
-    func makeNSView(context: Context) -> CanvasNSView {
-        CanvasNSView()
-    }
+    func makeNSView(context: Context) -> CanvasNSView { CanvasNSView() }
 
     func updateNSView(_ nsView: CanvasNSView, context: Context) {
         nsView.update(canvasURL: canvasURL, artworkURL: artworkURL)
@@ -46,12 +44,11 @@ final class CanvasNSView: NSView {
             if let url = canvasURL {
                 showVideo(url: url)
             } else {
-                showArtwork(url: artworkURL)
+                crossfadeToArtwork(url: artworkURL)
             }
         } else if canvasURL == nil, artworkURL != currentArtworkURL {
-            // Canvas is still absent but artwork changed (track skip with no canvas)
             currentArtworkURL = artworkURL
-            showArtwork(url: artworkURL)
+            crossfadeToArtwork(url: artworkURL)
         }
     }
 
@@ -60,7 +57,8 @@ final class CanvasNSView: NSView {
     private func showVideo(url: URL) {
         imageTask?.cancel()
         imageTask = nil
-        removeImageLayer()
+        removeImageLayer(animated: true)
+
         let item = AVPlayerItem(url: url)
         let q = AVQueuePlayer()
         let l = AVPlayerLooper(player: q, templateItem: item)
@@ -71,46 +69,96 @@ final class CanvasNSView: NSView {
             let pl = AVPlayerLayer(player: q)
             pl.videoGravity = .resizeAspectFill
             pl.frame = bounds
+            pl.opacity = 0
             layer?.insertSublayer(pl, at: 0)
             playerLayer = pl
         } else {
             playerLayer?.player = q
         }
         q.play()
+
+        CATransaction.begin()
+        CATransaction.setAnimationDuration(0.5)
+        playerLayer?.opacity = 1
+        CATransaction.commit()
     }
 
-    private func showArtwork(url: URL?) {
+    private func crossfadeToArtwork(url: URL?) {
         imageTask?.cancel()
         imageTask = nil
+
+        // Stop and remove video
         player?.pause()
         player = nil
         looper = nil
-        playerLayer?.removeFromSuperlayer()
+        let oldPlayerLayer = playerLayer
         playerLayer = nil
-        removeImageLayer()
 
-        guard let url else { return }
-        let il = CALayer()
-        il.frame = bounds
-        il.contentsGravity = .resizeAspectFill
-        layer?.insertSublayer(il, at: 0)
-        imageLayer = il
+        guard let url else {
+            removeImageLayer(animated: true)
+            CATransaction.begin()
+            CATransaction.setAnimationDuration(0.4)
+            oldPlayerLayer?.opacity = 0
+            CATransaction.setCompletionBlock { oldPlayerLayer?.removeFromSuperlayer() }
+            CATransaction.commit()
+            return
+        }
+
+        // Create incoming layer at opacity 0
+        let incoming = CALayer()
+        incoming.frame = bounds
+        incoming.contentsGravity = .resizeAspectFill
+        incoming.opacity = 0
+        layer?.insertSublayer(incoming, at: 0)
+
+        let outgoing = imageLayer
+        imageLayer = incoming
 
         imageTask = Task {
             guard let (data, _) = try? await URLSession.shared.data(from: url),
                   !Task.isCancelled,
                   let nsImage = NSImage(data: data),
                   let cgImage = nsImage.cgImage(forProposedRect: nil, context: nil, hints: nil)
-            else { return }
+            else {
+                await MainActor.run { [weak self] in
+                    if self?.imageLayer === incoming {
+                        incoming.removeFromSuperlayer()
+                        self?.imageLayer = outgoing
+                    }
+                }
+                return
+            }
+
             await MainActor.run { [weak self] in
-                guard self?.imageLayer === il else { return }
-                il.contents = cgImage
+                guard self?.imageLayer === incoming else { return }
+                incoming.contents = cgImage
+
+                CATransaction.begin()
+                CATransaction.setAnimationDuration(0.5)
+                CATransaction.setAnimationTimingFunction(CAMediaTimingFunction(name: .easeInEaseOut))
+                incoming.opacity = 1
+                outgoing?.opacity = 0
+                oldPlayerLayer?.opacity = 0
+                CATransaction.setCompletionBlock {
+                    outgoing?.removeFromSuperlayer()
+                    oldPlayerLayer?.removeFromSuperlayer()
+                }
+                CATransaction.commit()
             }
         }
     }
 
-    private func removeImageLayer() {
-        imageLayer?.removeFromSuperlayer()
+    private func removeImageLayer(animated: Bool) {
+        guard let old = imageLayer else { return }
         imageLayer = nil
+        if animated {
+            CATransaction.begin()
+            CATransaction.setAnimationDuration(0.4)
+            old.opacity = 0
+            CATransaction.setCompletionBlock { old.removeFromSuperlayer() }
+            CATransaction.commit()
+        } else {
+            old.removeFromSuperlayer()
+        }
     }
 }

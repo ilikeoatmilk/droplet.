@@ -8,34 +8,48 @@ struct ControlsView: View {
     var compact: Bool = true
 
     var body: some View {
-        VStack(spacing: compact ? 8 : 12) {
+        VStack(spacing: compact ? 10 : 14) {
             scrubBar
             buttonsRow
             if !compact { volumeRow }
         }
     }
 
-    // MARK: - Scrub bar
+    // MARK: - Liquid Glass Scrub Bar
 
     private var scrubBar: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 5) {
             GeometryReader { geo in
+                let ratio = min(max(state.progress, 0), 1)
+                let fillW = geo.size.width * ratio
+                let trackH: CGFloat = compact ? 4 : 5
+                let thumbD: CGFloat = compact ? 14 : 16
+
                 ZStack(alignment: .leading) {
-                    Capsule()
-                        .fill(.white.opacity(0.15))
-                        .frame(height: compact ? 3 : 4)
+                    // Glass track
+                    glassTrack(height: trackH)
+
+                    // Glowing accent fill
                     Capsule()
                         .fill(state.accentColor)
-                        .frame(width: geo.size.width * state.progress, height: compact ? 3 : 4)
+                        .frame(width: max(fillW, trackH), height: trackH)
+                        .shadow(color: state.accentColor.opacity(0.7), radius: 5)
+
+                    // Sphere thumb
+                    sphereThumb(size: thumbD, accentColor: state.accentColor)
+                        .offset(x: max(0, fillW - thumbD / 2))
                 }
-                .gesture(DragGesture(minimumDistance: 0)
-                    .onChanged { value in
-                        let ratio = max(0, min(1, value.location.x / geo.size.width))
-                        let position = ratio * state.duration
-                        bridge.seek(to: position)
-                    })
+                .frame(height: thumbD)
+                .contentShape(Rectangle())
+                .gesture(
+                    DragGesture(minimumDistance: 0)
+                        .onChanged { value in
+                            let r = max(0, min(1, value.location.x / geo.size.width))
+                            bridge.seek(to: r * state.duration)
+                        }
+                )
             }
-            .frame(height: compact ? 3 : 4)
+            .frame(height: compact ? 14 : 16)
 
             if !compact {
                 HStack {
@@ -43,7 +57,7 @@ struct ControlsView: View {
                     Spacer()
                     Text(formatTime(state.duration))
                 }
-                .font(.system(size: 11))
+                .font(.system(size: 11, weight: .medium, design: .monospaced))
                 .foregroundStyle(.white.opacity(0.5))
             }
         }
@@ -52,48 +66,100 @@ struct ControlsView: View {
     // MARK: - Buttons
 
     private var buttonsRow: some View {
-        HStack(spacing: compact ? 20 : 32) {
-            controlButton("backward.end.fill") { bridge.previousTrack() }
-            controlButton(state.isPlaying ? "pause.fill" : "play.fill", size: compact ? 22 : 28) {
+        HStack(spacing: compact ? 20 : 36) {
+            controlButton("backward.end.fill", size: compact ? 18 : 22) { bridge.previousTrack() }
+            controlButton(state.isPlaying ? "pause.fill" : "play.fill", size: compact ? 24 : 30) {
                 state.isPlaying ? bridge.pause() : bridge.play()
             }
-            controlButton("forward.end.fill") { bridge.nextTrack() }
+            controlButton("forward.end.fill", size: compact ? 18 : 22) { bridge.nextTrack() }
         }
     }
 
-    // MARK: - Volume
+    // MARK: - Liquid Glass Volume
 
     private var volumeRow: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 10) {
             Image(systemName: "speaker.fill")
                 .font(.system(size: 11))
                 .foregroundStyle(.white.opacity(0.5))
+
             GeometryReader { geo in
+                let fillW = geo.size.width * min(max(state.volume, 0), 1)
+                let trackH: CGFloat = 4
+                let thumbD: CGFloat = 14
+
                 ZStack(alignment: .leading) {
-                    Capsule().fill(.white.opacity(0.15)).frame(height: 3)
-                    Capsule().fill(state.accentColor).frame(width: geo.size.width * state.volume, height: 3)
+                    glassTrack(height: trackH)
+
+                    Capsule()
+                        .fill(state.accentColor)
+                        .frame(width: max(fillW, trackH), height: trackH)
+                        .shadow(color: state.accentColor.opacity(0.7), radius: 5)
+
+                    sphereThumb(size: thumbD, accentColor: state.accentColor)
+                        .offset(x: max(0, fillW - thumbD / 2))
                 }
-                .gesture(DragGesture(minimumDistance: 0)
-                    .onChanged { value in
-                        let v = max(0, min(1, value.location.x / geo.size.width))
-                        state.volume = v
-                        bridge.setVolume(v)
-                    })
+                .frame(height: thumbD)
+                .contentShape(Rectangle())
+                .gesture(
+                    DragGesture(minimumDistance: 0)
+                        .onChanged { value in
+                            let v = max(0, min(1, value.location.x / geo.size.width))
+                            state.volume = v
+                            bridge.setVolume(v)
+                        }
+                )
             }
-            .frame(height: 3)
+            .frame(height: 14)
+
             Image(systemName: "speaker.wave.3.fill")
                 .font(.system(size: 11))
                 .foregroundStyle(.white.opacity(0.5))
         }
     }
 
-    // MARK: - Helpers
+    // MARK: - Shared liquid glass components
+
+    private func glassTrack(height: CGFloat) -> some View {
+        Capsule()
+            .fill(.ultraThinMaterial)
+            .overlay(
+                Capsule()
+                    .stroke(
+                        LinearGradient(
+                            colors: [.white.opacity(0.3), .white.opacity(0.08)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        ),
+                        lineWidth: 0.5
+                    )
+            )
+            .frame(height: height)
+    }
+
+    private func sphereThumb(size: CGFloat, accentColor: Color) -> some View {
+        Circle()
+            .fill(
+                RadialGradient(
+                    colors: [.white, Color(white: 0.86)],
+                    center: UnitPoint(x: 0.35, y: 0.3),
+                    startRadius: 0,
+                    endRadius: size / 2
+                )
+            )
+            .frame(width: size, height: size)
+            .shadow(color: .black.opacity(0.28), radius: 3, x: 0, y: 1.5)
+            .shadow(color: accentColor.opacity(0.45), radius: 6)
+    }
+
+    // MARK: - Control button
 
     private func controlButton(_ name: String, size: CGFloat = 18, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: name)
                 .font(.system(size: size, weight: .medium))
                 .foregroundStyle(.white)
+                .shadow(color: .black.opacity(0.3), radius: 2, x: 0, y: 1)
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }
