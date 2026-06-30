@@ -17,7 +17,14 @@ final class PlayerState {
     var duration: TimeInterval = 0
     var volume: Double = 0.5
     var isLiked: Bool = false
-    var isExpanded: Bool = false
+    var isExpanded: Bool = false {
+        didSet {
+            NotificationCenter.default.post(
+                name: Notification.Name("CanvazExpandedDidChange"),
+                object: nil
+            )
+        }
+    }
     var isSpotifyRunning: Bool = false
 
     func markSpotifyNotRunning() {

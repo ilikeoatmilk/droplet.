@@ -1,12 +1,140 @@
 // Canvaz/MenuBar/StatusBarController.swift
 import AppKit
+import SwiftUI
 
 @MainActor
 final class StatusBarController {
-    private var statusItem: NSStatusItem
+    private let statusItem: NSStatusItem
+    private var popover: NSPopover
+    private var eventMonitor: Any?
+    private let state = PlayerState()
+    private let bridge: SpotifyAppleScriptBridge
+    private var iconTimer: Timer?
 
     init() {
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "music.note", accessibilityDescription: "Canvaz")
+        bridge = SpotifyAppleScriptBridge(state: state)
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        popover = NSPopover()
+        popover.behavior = .transient
+        popover.animates = true
+        popover.contentViewController = NSHostingController(
+            rootView: PopoverView(state: state, bridge: bridge)
+        )
+
+        setupButton()
+        setupCanvasObserver()
+        bridge.startPolling()
+        startIconAnimation()
+    }
+
+    // MARK: - Button + Icon
+
+    private func setupButton() {
+        guard let button = statusItem.button else { return }
+        button.action = #selector(togglePopover(_:))
+        button.target = self
+        updateIcon(playing: false)
+    }
+
+    private func startIconAnimation() {
+        iconTimer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.tickIcon() }
+        }
+    }
+
+    private var iconPhase: Double = 0
+    private func tickIcon() {
+        iconPhase += state.isPlaying ? 0.3 : 0
+        let isPlaying = state.isPlaying
+        let phase = iconPhase
+        let image = NSImage(size: NSSize(width: 20, height: 16), flipped: false) { rect in
+            let bars = 3
+            let barWidth: CGFloat = 3
+            let gap: CGFloat = 2
+            let totalWidth = CGFloat(bars) * barWidth + CGFloat(bars - 1) * gap
+            var x = (rect.width - totalWidth) / 2
+
+            for i in 0..<bars {
+                let heightRatio: CGFloat = isPlaying
+                    ? 0.4 + 0.6 * abs(sin(phase + Double(i) * 1.2))
+                    : 0.35
+                let barHeight = rect.height * heightRatio
+                let y = (rect.height - barHeight) / 2
+                let barRect = NSRect(x: x, y: y, width: barWidth, height: barHeight)
+                NSColor.white.setFill()
+                NSBezierPath(roundedRect: barRect, xRadius: 1.5, yRadius: 1.5).fill()
+                x += barWidth + gap
+            }
+            return true
+        }
+        image.isTemplate = true
+        statusItem.button?.image = image
+    }
+
+    private func updateIcon(playing: Bool) { tickIcon() }
+
+    // MARK: - Popover
+
+    @objc private func togglePopover(_ sender: NSStatusBarButton) {
+        if popover.isShown {
+            closePopover()
+        } else {
+            openPopover(sender)
+        }
+    }
+
+    private func openPopover(_ sender: NSStatusBarButton) {
+        // Resize popover to match current state
+        let size = state.isExpanded
+            ? NSSize(width: 600, height: 700)
+            : NSSize(width: 320, height: 420)
+        popover.contentSize = size
+        popover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .minY)
+
+        eventMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+            self?.closePopover()
+        }
+    }
+
+    private func closePopover() {
+        popover.performClose(nil)
+        if let monitor = eventMonitor {
+            NSEvent.removeMonitor(monitor)
+            eventMonitor = nil
+        }
+    }
+
+    // MARK: - Canvas / Color observer
+
+    private func setupCanvasObserver() {
+        // Track change → refresh Canvas URL and colors
+        NotificationCenter.default.addObserver(
+            forName: .spotifyTrackDidChange,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            guard let self, let uri = notification.object as? String else { return }
+            Task { await self.refreshCanvas(trackURI: uri) }
+        }
+
+        // Expand/collapse → resize popover (registered once here, not per track)
+        NotificationCenter.default.addObserver(
+            forName: Notification.Name("CanvazExpandedDidChange"),
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self, self.popover.isShown else { return }
+            let size = self.state.isExpanded
+                ? NSSize(width: 600, height: 700)
+                : NSSize(width: 320, height: 420)
+            NSAnimationContext.runAnimationGroup { ctx in
+                ctx.duration = 0.4
+                self.popover.contentSize = size
+            }
+        }
+    }
+
+    private func refreshCanvas(trackURI: String) async {
+        // Canvas fetch and color extraction wired up in Task 14
     }
 }
