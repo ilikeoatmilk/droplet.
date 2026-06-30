@@ -1,6 +1,7 @@
 // Canvaz/Views/TrackInfoView.swift
 import SwiftUI
 
+@MainActor
 struct TrackInfoView: View {
     let state: PlayerState
     var titleSize: CGFloat = 17
