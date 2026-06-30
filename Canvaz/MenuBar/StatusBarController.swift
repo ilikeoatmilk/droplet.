@@ -12,6 +12,8 @@ final class StatusBarController {
     private var iconTimer: Timer?
     private var trackDidChangeObserver: NSObjectProtocol?
     private var expandedDidChangeObserver: NSObjectProtocol?
+    private let canvasService = CanvasService()
+    private let webAPI = SpotifyWebAPI()
 
     init() {
         bridge = SpotifyAppleScriptBridge(state: state)
@@ -34,7 +36,22 @@ final class StatusBarController {
     private func setupButton() {
         guard let button = statusItem.button else { return }
         button.action = #selector(togglePopover(_:))
+        button.sendAction(on: [.leftMouseUp])
         button.target = self
+
+        let menu = NSMenu()
+        if !webAPI.isAuthenticated() {
+            let connectItem = NSMenuItem(title: "Connect Spotify", action: #selector(connectSpotify), keyEquivalent: "")
+            connectItem.target = self
+            menu.addItem(connectItem)
+            menu.addItem(.separator())
+        }
+        let launchItem = NSMenuItem(title: "Launch at Login", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
+        launchItem.target = self
+        menu.addItem(launchItem)
+        menu.addItem(.separator())
+        menu.addItem(NSMenuItem(title: "Quit Canvaz", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        button.menu = menu
         updateIcon()
     }
 
@@ -137,7 +154,60 @@ final class StatusBarController {
     }
 
     private func refreshCanvas(trackURI: String) async {
-        // Canvas fetch and color extraction wired up in Task 14
+        guard let token = await webAPI.accessToken else {
+            // No token — clear canvas, let album art fallback handle it
+            state.canvasURL = nil
+            await extractColorsFromArtwork()
+            return
+        }
+
+        let url = await canvasService.fetchCanvasURL(trackURI: trackURI, accessToken: token)
+        state.canvasURL = url
+
+        if let url {
+            await extractColorsFromCanvas(url: url)
+        } else {
+            await extractColorsFromArtwork()
+        }
+    }
+
+    private func extractColorsFromCanvas(url: URL) async {
+        guard let (data, _) = try? await URLSession.shared.data(from: url),
+              let imageSource = CGImageSourceCreateWithData(data as CFData, nil),
+              let cgImage = CGImageSourceCreateImageAtIndex(imageSource, 0, nil)
+        else {
+            await extractColorsFromArtwork()
+            return
+        }
+        let palette = ColorExtractor.extract(from: cgImage)
+        withAnimation(.easeOut(duration: 0.6)) {
+            state.accentColor = palette.accent
+            state.secondaryColor = palette.secondary
+        }
+    }
+
+    private func extractColorsFromArtwork() async {
+        guard let artURL = state.artworkURL,
+              let (data, _) = try? await URLSession.shared.data(from: artURL),
+              let imageSource = CGImageSourceCreateWithData(data as CFData, nil),
+              let cgImage = CGImageSourceCreateImageAtIndex(imageSource, 0, nil)
+        else { return }
+        let palette = ColorExtractor.extract(from: cgImage)
+        withAnimation(.easeOut(duration: 0.6)) {
+            state.accentColor = palette.accent
+            state.secondaryColor = palette.secondary
+        }
+    }
+
+    @objc private func connectSpotify() {
+        guard let window = NSApp.windows.first else { return }
+        Task {
+            try? await webAPI.authenticate(presentationAnchor: window)
+        }
+    }
+
+    @objc private func toggleLaunchAtLogin() {
+        // Handled in Task 15
     }
 
     nonisolated deinit {
