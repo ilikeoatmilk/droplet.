@@ -15,6 +15,7 @@ final class SpotifyWebAPI: NSObject {
     private let expiryKey = "spotify.token_expiry"
 
     private var presentationAnchorWindow: ASPresentationAnchor?
+    private var authSession: ASWebAuthenticationSession?  // must be retained for duration of auth
 
     var accessToken: String? {
         get async {
@@ -56,12 +57,14 @@ final class SpotifyWebAPI: NSObject {
             let session = ASWebAuthenticationSession(
                 url: components.url!,
                 callbackURLScheme: "canvaz"
-            ) { url, error in
+            ) { [weak self] url, error in
+                self?.authSession = nil
                 if let error { cont.resume(throwing: error) }
                 else if let url { cont.resume(returning: url) }
             }
             session.presentationContextProvider = self
             session.prefersEphemeralWebBrowserSession = false
+            authSession = session  // retain so ARC doesn't release it mid-auth
             session.start()
         }
 
