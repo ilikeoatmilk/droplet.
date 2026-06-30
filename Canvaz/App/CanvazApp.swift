@@ -18,4 +18,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
         statusBarController = StatusBarController()
     }
+
+    // ASWebAuthenticationSession intercepts canvaz:// callbacks internally.
+    // This no-op prevents a crash if the URL reaches AppDelegate instead.
+    func application(_ application: NSApplication, open urls: [URL]) {}
 }
