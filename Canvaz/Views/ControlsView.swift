@@ -1,6 +1,7 @@
 // Canvaz/Views/ControlsView.swift
 import SwiftUI
 
+@MainActor
 struct ControlsView: View {
     let state: PlayerState
     let bridge: SpotifyAppleScriptBridge
