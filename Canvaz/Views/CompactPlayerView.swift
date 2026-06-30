@@ -8,35 +8,41 @@ struct CompactPlayerView: View {
 
     var body: some View {
         ZStack {
-            // Background: Canvas video or album art
+            // Background: canvas video plays crisp; artwork gets blur + saturation boost
             CanvasPlayerView(canvasURL: state.canvasURL, artworkURL: state.artworkURL)
-                .opacity(0.85)
+                .blur(radius: state.canvasURL == nil ? 28 : 0)
+                .saturation(state.canvasURL == nil ? 1.5 : 1.0)
+                .animation(.easeOut(duration: 0.4), value: state.canvasURL == nil)
 
-            // Frosted glass panel
-            RoundedRectangle(cornerRadius: 16)
-                .fill(.ultraThinMaterial)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 16)
-                .overlay(alignment: .center) {
-                    panelContent
-                        .padding(.horizontal, 28)
-                        .padding(.vertical, 20)
+            // Gradient scrim: clear at top so artwork shows, dark at bottom for controls
+            LinearGradient(
+                colors: [
+                    .black.opacity(0.05),
+                    .black.opacity(0.35),
+                    .black.opacity(0.82)
+                ],
+                startPoint: UnitPoint(x: 0.5, y: 0.25),
+                endPoint: .bottom
+            )
+
+            // Content pinned to bottom
+            VStack(spacing: 0) {
+                Spacer()
+                VStack(spacing: 10) {
+                    TrackInfoView(state: state)
+                    ControlsView(state: state, bridge: bridge, compact: true)
+                    HStack {
+                        Spacer()
+                        expandButton
+                    }
                 }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
+            }
         }
         .frame(width: 320, height: 420)
         .background(.black)
         .clipShape(RoundedRectangle(cornerRadius: 0))
-    }
-
-    private var panelContent: some View {
-        VStack(spacing: 12) {
-            TrackInfoView(state: state)
-            ControlsView(state: state, bridge: bridge, compact: true)
-            HStack {
-                Spacer()
-                expandButton
-            }
-        }
     }
 
     private var expandButton: some View {

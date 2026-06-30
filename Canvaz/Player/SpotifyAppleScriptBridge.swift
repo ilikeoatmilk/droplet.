@@ -74,7 +74,7 @@ final class SpotifyAppleScriptBridge {
         state.trackName = parts[0]
         state.artistName = parts[1]
         state.albumName = parts[2]
-        state.duration = Double(parts[3]) ?? 0
+        state.duration = (Double(parts[3]) ?? 0) / 1000.0  // AppleScript returns ms
         state.progress = (Double(parts[4]) ?? 0) / max(state.duration, 1)
         state.isPlaying = parts[5] == "playing"
         state.trackURI = newURI
