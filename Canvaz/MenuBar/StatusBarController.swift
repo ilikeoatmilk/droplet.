@@ -10,6 +10,8 @@ final class StatusBarController {
     private let state = PlayerState()
     private let bridge: SpotifyAppleScriptBridge
     private var iconTimer: Timer?
+    private var trackDidChangeObserver: NSObjectProtocol?
+    private var expandedDidChangeObserver: NSObjectProtocol?
 
     init() {
         bridge = SpotifyAppleScriptBridge(state: state)
@@ -33,7 +35,7 @@ final class StatusBarController {
         guard let button = statusItem.button else { return }
         button.action = #selector(togglePopover(_:))
         button.target = self
-        updateIcon(playing: false)
+        updateIcon()
     }
 
     private func startIconAnimation() {
@@ -71,7 +73,7 @@ final class StatusBarController {
         statusItem.button?.image = image
     }
 
-    private func updateIcon(playing: Bool) { tickIcon() }
+    private func updateIcon() { tickIcon() }
 
     // MARK: - Popover
 
@@ -108,7 +110,7 @@ final class StatusBarController {
 
     private func setupCanvasObserver() {
         // Track change → refresh Canvas URL and colors
-        NotificationCenter.default.addObserver(
+        trackDidChangeObserver = NotificationCenter.default.addObserver(
             forName: .spotifyTrackDidChange,
             object: nil,
             queue: .main
@@ -118,7 +120,7 @@ final class StatusBarController {
         }
 
         // Expand/collapse → resize popover (registered once here, not per track)
-        NotificationCenter.default.addObserver(
+        expandedDidChangeObserver = NotificationCenter.default.addObserver(
             forName: Notification.Name("CanvazExpandedDidChange"),
             object: nil,
             queue: .main
@@ -136,5 +138,14 @@ final class StatusBarController {
 
     private func refreshCanvas(trackURI: String) async {
         // Canvas fetch and color extraction wired up in Task 14
+    }
+
+    nonisolated deinit {
+        MainActor.assumeIsolated {
+            iconTimer?.invalidate()
+            trackDidChangeObserver.map { NotificationCenter.default.removeObserver($0) }
+            expandedDidChangeObserver.map { NotificationCenter.default.removeObserver($0) }
+            eventMonitor.map { NSEvent.removeMonitor($0) }
+        }
     }
 }
