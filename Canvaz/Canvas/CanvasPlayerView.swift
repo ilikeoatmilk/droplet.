@@ -22,6 +22,8 @@ final class CanvasNSView: NSView {
     private var player: AVQueuePlayer?
     private var looper: AVPlayerLooper?
     private var currentCanvasURL: URL?
+    private var currentArtworkURL: URL?
+    private var imageTask: Task<Void, Never>?
 
     override init(frame: NSRect) {
         super.init(frame: frame)
@@ -40,17 +42,24 @@ final class CanvasNSView: NSView {
     func update(canvasURL: URL?, artworkURL: URL?) {
         if canvasURL != currentCanvasURL {
             currentCanvasURL = canvasURL
+            currentArtworkURL = artworkURL
             if let url = canvasURL {
                 showVideo(url: url)
             } else {
                 showArtwork(url: artworkURL)
             }
+        } else if canvasURL == nil, artworkURL != currentArtworkURL {
+            // Canvas is still absent but artwork changed (track skip with no canvas)
+            currentArtworkURL = artworkURL
+            showArtwork(url: artworkURL)
         }
     }
 
     // MARK: - Private
 
     private func showVideo(url: URL) {
+        imageTask?.cancel()
+        imageTask = nil
         removeImageLayer()
         let item = AVPlayerItem(url: url)
         let q = AVQueuePlayer()
@@ -71,11 +80,14 @@ final class CanvasNSView: NSView {
     }
 
     private func showArtwork(url: URL?) {
+        imageTask?.cancel()
+        imageTask = nil
         player?.pause()
         player = nil
         looper = nil
         playerLayer?.removeFromSuperlayer()
         playerLayer = nil
+        removeImageLayer()
 
         guard let url else { return }
         let il = CALayer()
@@ -84,12 +96,14 @@ final class CanvasNSView: NSView {
         layer?.insertSublayer(il, at: 0)
         imageLayer = il
 
-        Task {
+        imageTask = Task {
             guard let (data, _) = try? await URLSession.shared.data(from: url),
+                  !Task.isCancelled,
                   let nsImage = NSImage(data: data),
                   let cgImage = nsImage.cgImage(forProposedRect: nil, context: nil, hints: nil)
             else { return }
-            await MainActor.run {
+            await MainActor.run { [weak self] in
+                guard self?.imageLayer === il else { return }
                 il.contents = cgImage
             }
         }
