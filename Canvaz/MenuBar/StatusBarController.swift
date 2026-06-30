@@ -1,6 +1,7 @@
 // Canvaz/MenuBar/StatusBarController.swift
 import AppKit
 import SwiftUI
+import ServiceManagement
 
 @MainActor
 final class StatusBarController {
@@ -208,7 +209,16 @@ final class StatusBarController {
     }
 
     @objc private func toggleLaunchAtLogin() {
-        // Handled in Task 15
+        let service = SMAppService.mainApp
+        do {
+            if service.status == .enabled {
+                try service.unregister()
+            } else {
+                try service.register()
+            }
+        } catch {
+            // Silently fail — launch at login is non-critical
+        }
     }
 
     nonisolated deinit {

@@ -32,6 +32,7 @@ targets:
       path: Canvaz/App/Canvaz.entitlements
       properties:
         com.apple.security.network.client: true
+        com.apple.developer.service-management: true
         com.apple.security.keychain-access-groups:
           - $(AppIdentifierPrefix)com.aiden.canvaz
     info:

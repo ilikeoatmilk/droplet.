@@ -23,6 +23,7 @@
 		A84997F716F06DD48B74D2FC /* ColorExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46129F2A7E9A06733B22DE3 /* ColorExtractor.swift */; };
 		AEE3785D268445018BA38B56 /* ColorExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8BF61024F9B558720ECC86D /* ColorExtractorTests.swift */; };
 		AF78A5EDF017BB70F2D16DD2 /* CanvasServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16354A800E9A069C97BDAE59 /* CanvasServiceTests.swift */; };
+		B6E25CD739B9097690C2B8F6 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 061A5213197407A6C54408D5 /* PopoverView.swift */; };
 		D51DDF6FDC24496E882EBA04 /* SpotifyWebAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C7B23A2A207684DE3FBE0E0 /* SpotifyWebAPI.swift */; };
 		DF7CE41508238F960684CB0C /* PlayerStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F24D731A55A8C921957B2F0F /* PlayerStateTests.swift */; };
 		E9652B4856C2A4796D1F5178 /* KeychainHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D3893E36929C5F2B717D0B /* KeychainHelperTests.swift */; };
@@ -39,6 +40,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		061A5213197407A6C54408D5 /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
 		08C14AB9D9F50072E7092D0D /* CanvasPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasPlayerView.swift; sourceTree = "<group>"; };
 		16354A800E9A069C97BDAE59 /* CanvasServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasServiceTests.swift; sourceTree = "<group>"; };
 		2359E4E43B1FC21083C6A45B /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
@@ -90,6 +92,7 @@
 				C4E3E908CE166993A8C6D7A0 /* CinematicPlayerView.swift */,
 				92F6F4D7EC15F99CF08203A9 /* CompactPlayerView.swift */,
 				C4EB545868B22A9F2E95B3FD /* ControlsView.swift */,
+				061A5213197407A6C54408D5 /* PopoverView.swift */,
 				D6A3D8CD48E57C0D7F8B309F /* TrackInfoView.swift */,
 			);
 			path = Views;
@@ -279,6 +282,7 @@
 				73D0B5E1F0651DBB94A15415 /* ControlsView.swift in Sources */,
 				3D730256483BDFCD0FA73DA5 /* KeychainHelper.swift in Sources */,
 				4A9939F8CDB9B7B9F8C2A80C /* PlayerState.swift in Sources */,
+				B6E25CD739B9097690C2B8F6 /* PopoverView.swift in Sources */,
 				4F0E920B0C2503994D955C7F /* SpotifyAppleScriptBridge.swift in Sources */,
 				D51DDF6FDC24496E882EBA04 /* SpotifyWebAPI.swift in Sources */,
 				1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */,
