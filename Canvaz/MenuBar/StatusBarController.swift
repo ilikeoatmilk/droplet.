@@ -51,6 +51,7 @@ final class StatusBarController {
         menu.addItem(launchItem)
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit Canvaz", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        statusItem.menu = nil
         button.menu = menu
         updateIcon()
     }
