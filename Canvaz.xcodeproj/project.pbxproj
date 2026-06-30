@@ -14,8 +14,10 @@
 		4A9939F8CDB9B7B9F8C2A80C /* PlayerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64E7432410CEEABE23AC96E /* PlayerState.swift */; };
 		4F0E920B0C2503994D955C7F /* SpotifyAppleScriptBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76BD28F9416B7762FF06504E /* SpotifyAppleScriptBridge.swift */; };
 		678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F999CB51B75878501B2A8B77 /* CanvazApp.swift */; };
+		73D0B5E1F0651DBB94A15415 /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4EB545868B22A9F2E95B3FD /* ControlsView.swift */; };
 		7ACD154E11CFE818363402CF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5284419290E5CB001ADACA6E /* Assets.xcassets */; };
 		9A202BCE243352AE7DFC91FD /* CanvasService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A30B3EB8F095D66DBEA9FF /* CanvasService.swift */; };
+		9A21732F13EFDB775DBB500C /* TrackInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6A3D8CD48E57C0D7F8B309F /* TrackInfoView.swift */; };
 		A84997F716F06DD48B74D2FC /* ColorExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46129F2A7E9A06733B22DE3 /* ColorExtractor.swift */; };
 		AEE3785D268445018BA38B56 /* ColorExtractorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8BF61024F9B558720ECC86D /* ColorExtractorTests.swift */; };
 		AF78A5EDF017BB70F2D16DD2 /* CanvasServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16354A800E9A069C97BDAE59 /* CanvasServiceTests.swift */; };
@@ -47,11 +49,13 @@
 		76BD28F9416B7762FF06504E /* SpotifyAppleScriptBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyAppleScriptBridge.swift; sourceTree = "<group>"; };
 		946B4F5E49EC8809766E39C8 /* CanvazTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CanvazTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9F049BB875888AD9566B84B /* Canvaz.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Canvaz.entitlements; sourceTree = "<group>"; };
+		C4EB545868B22A9F2E95B3FD /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
 		C64E7432410CEEABE23AC96E /* PlayerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerState.swift; sourceTree = "<group>"; };
 		C8BF61024F9B558720ECC86D /* ColorExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtractorTests.swift; sourceTree = "<group>"; };
 		CF39128C146E57E02854A0D3 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		D0D3893E36929C5F2B717D0B /* KeychainHelperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelperTests.swift; sourceTree = "<group>"; };
 		D46129F2A7E9A06733B22DE3 /* ColorExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtractor.swift; sourceTree = "<group>"; };
+		D6A3D8CD48E57C0D7F8B309F /* TrackInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackInfoView.swift; sourceTree = "<group>"; };
 		F24D731A55A8C921957B2F0F /* PlayerStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerStateTests.swift; sourceTree = "<group>"; };
 		F999CB51B75878501B2A8B77 /* CanvazApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvazApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -76,6 +80,15 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		62B3CE73A531F31987C74C8E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C4EB545868B22A9F2E95B3FD /* ControlsView.swift */,
+				D6A3D8CD48E57C0D7F8B309F /* TrackInfoView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		6416B5422C1CB6F1DFEEB5E7 /* Canvaz */ = {
 			isa = PBXGroup;
 			children = (
@@ -84,6 +97,7 @@
 				E50F1ED3DD8ED9D664A20A35 /* MenuBar */,
 				0573CE1A479EB9B66A4C8140 /* Player */,
 				CB4602E59E3259922232E9DD /* Utilities */,
+				62B3CE73A531F31987C74C8E /* Views */,
 				5284419290E5CB001ADACA6E /* Assets.xcassets */,
 			);
 			path = Canvaz;
@@ -254,11 +268,13 @@
 				9A202BCE243352AE7DFC91FD /* CanvasService.swift in Sources */,
 				678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */,
 				A84997F716F06DD48B74D2FC /* ColorExtractor.swift in Sources */,
+				73D0B5E1F0651DBB94A15415 /* ControlsView.swift in Sources */,
 				3D730256483BDFCD0FA73DA5 /* KeychainHelper.swift in Sources */,
 				4A9939F8CDB9B7B9F8C2A80C /* PlayerState.swift in Sources */,
 				4F0E920B0C2503994D955C7F /* SpotifyAppleScriptBridge.swift in Sources */,
 				D51DDF6FDC24496E882EBA04 /* SpotifyWebAPI.swift in Sources */,
 				1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */,
+				9A21732F13EFDB775DBB500C /* TrackInfoView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
