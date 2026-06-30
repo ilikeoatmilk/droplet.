@@ -6,7 +6,7 @@ import Foundation
 @MainActor
 final class SpotifyWebAPI: NSObject {
     // Set this to your Spotify Developer Dashboard client ID
-    static let clientID = "YOUR_SPOTIFY_CLIENT_ID"
+    static let clientID = "REDACTED_ROTATE_THIS_ID"
     private static let redirectURI = "canvaz://callback"
     private static let scopes = "user-read-playback-state user-modify-playback-state user-read-currently-playing user-library-read"
 
