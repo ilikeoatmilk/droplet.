@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0DA6A189FDD5D0012EF6A227 /* CanvasPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C14AB9D9F50072E7092D0D /* CanvasPlayerView.swift */; };
 		1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2359E4E43B1FC21083C6A45B /* StatusBarController.swift */; };
 		1C6E0D59B33E20B672ABB610 /* CanvazTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365E0A20B6ACE28920EEB55E /* CanvazTests.swift */; };
 		3D730256483BDFCD0FA73DA5 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF39128C146E57E02854A0D3 /* KeychainHelper.swift */; };
@@ -34,6 +35,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		08C14AB9D9F50072E7092D0D /* CanvasPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasPlayerView.swift; sourceTree = "<group>"; };
 		16354A800E9A069C97BDAE59 /* CanvasServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasServiceTests.swift; sourceTree = "<group>"; };
 		2359E4E43B1FC21083C6A45B /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
 		348D769255449B2BCF067E3B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -137,6 +139,7 @@
 		F4FBBF3908F715E375F87016 /* Canvas */ = {
 			isa = PBXGroup;
 			children = (
+				08C14AB9D9F50072E7092D0D /* CanvasPlayerView.swift */,
 				52A30B3EB8F095D66DBEA9FF /* CanvasService.swift */,
 				D46129F2A7E9A06733B22DE3 /* ColorExtractor.swift */,
 			);
@@ -247,6 +250,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0DA6A189FDD5D0012EF6A227 /* CanvasPlayerView.swift in Sources */,
 				9A202BCE243352AE7DFC91FD /* CanvasService.swift in Sources */,
 				678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */,
 				A84997F716F06DD48B74D2FC /* ColorExtractor.swift in Sources */,
