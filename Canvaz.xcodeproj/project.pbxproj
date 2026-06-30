@@ -9,10 +9,16 @@
 /* Begin PBXBuildFile section */
 		1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2359E4E43B1FC21083C6A45B /* StatusBarController.swift */; };
 		1C6E0D59B33E20B672ABB610 /* CanvazTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365E0A20B6ACE28920EEB55E /* CanvazTests.swift */; };
+		3D730256483BDFCD0FA73DA5 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF39128C146E57E02854A0D3 /* KeychainHelper.swift */; };
 		4A9939F8CDB9B7B9F8C2A80C /* PlayerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64E7432410CEEABE23AC96E /* PlayerState.swift */; };
+		4F0E920B0C2503994D955C7F /* SpotifyAppleScriptBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76BD28F9416B7762FF06504E /* SpotifyAppleScriptBridge.swift */; };
 		678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F999CB51B75878501B2A8B77 /* CanvazApp.swift */; };
 		7ACD154E11CFE818363402CF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5284419290E5CB001ADACA6E /* Assets.xcassets */; };
+		9A202BCE243352AE7DFC91FD /* CanvasService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A30B3EB8F095D66DBEA9FF /* CanvasService.swift */; };
+		AF78A5EDF017BB70F2D16DD2 /* CanvasServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16354A800E9A069C97BDAE59 /* CanvasServiceTests.swift */; };
+		D51DDF6FDC24496E882EBA04 /* SpotifyWebAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C7B23A2A207684DE3FBE0E0 /* SpotifyWebAPI.swift */; };
 		DF7CE41508238F960684CB0C /* PlayerStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F24D731A55A8C921957B2F0F /* PlayerStateTests.swift */; };
+		E9652B4856C2A4796D1F5178 /* KeychainHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D3893E36929C5F2B717D0B /* KeychainHelperTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,14 +32,20 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		16354A800E9A069C97BDAE59 /* CanvasServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasServiceTests.swift; sourceTree = "<group>"; };
 		2359E4E43B1FC21083C6A45B /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
 		348D769255449B2BCF067E3B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		365E0A20B6ACE28920EEB55E /* CanvazTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvazTests.swift; sourceTree = "<group>"; };
 		3A48C01AA20ACC02DC010FEA /* Canvaz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Canvaz.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5284419290E5CB001ADACA6E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		52A30B3EB8F095D66DBEA9FF /* CanvasService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasService.swift; sourceTree = "<group>"; };
+		5C7B23A2A207684DE3FBE0E0 /* SpotifyWebAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyWebAPI.swift; sourceTree = "<group>"; };
+		76BD28F9416B7762FF06504E /* SpotifyAppleScriptBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyAppleScriptBridge.swift; sourceTree = "<group>"; };
 		946B4F5E49EC8809766E39C8 /* CanvazTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CanvazTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9F049BB875888AD9566B84B /* Canvaz.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Canvaz.entitlements; sourceTree = "<group>"; };
 		C64E7432410CEEABE23AC96E /* PlayerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerState.swift; sourceTree = "<group>"; };
+		CF39128C146E57E02854A0D3 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		D0D3893E36929C5F2B717D0B /* KeychainHelperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelperTests.swift; sourceTree = "<group>"; };
 		F24D731A55A8C921957B2F0F /* PlayerStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerStateTests.swift; sourceTree = "<group>"; };
 		F999CB51B75878501B2A8B77 /* CanvazApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvazApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -43,6 +55,8 @@
 			isa = PBXGroup;
 			children = (
 				C64E7432410CEEABE23AC96E /* PlayerState.swift */,
+				76BD28F9416B7762FF06504E /* SpotifyAppleScriptBridge.swift */,
+				5C7B23A2A207684DE3FBE0E0 /* SpotifyWebAPI.swift */,
 			);
 			path = Player;
 			sourceTree = "<group>";
@@ -60,8 +74,10 @@
 			isa = PBXGroup;
 			children = (
 				7E1C7DBCE6279792D98805A8 /* App */,
+				F4FBBF3908F715E375F87016 /* Canvas */,
 				E50F1ED3DD8ED9D664A20A35 /* MenuBar */,
 				0573CE1A479EB9B66A4C8140 /* Player */,
+				CB4602E59E3259922232E9DD /* Utilities */,
 				5284419290E5CB001ADACA6E /* Assets.xcassets */,
 			);
 			path = Canvaz;
@@ -89,10 +105,20 @@
 		8E2E53396C862B6A784C9AE6 /* CanvazTests */ = {
 			isa = PBXGroup;
 			children = (
+				16354A800E9A069C97BDAE59 /* CanvasServiceTests.swift */,
 				365E0A20B6ACE28920EEB55E /* CanvazTests.swift */,
+				D0D3893E36929C5F2B717D0B /* KeychainHelperTests.swift */,
 				F24D731A55A8C921957B2F0F /* PlayerStateTests.swift */,
 			);
 			path = CanvazTests;
+			sourceTree = "<group>";
+		};
+		CB4602E59E3259922232E9DD /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				CF39128C146E57E02854A0D3 /* KeychainHelper.swift */,
+			);
+			path = Utilities;
 			sourceTree = "<group>";
 		};
 		E50F1ED3DD8ED9D664A20A35 /* MenuBar */ = {
@@ -101,6 +127,14 @@
 				2359E4E43B1FC21083C6A45B /* StatusBarController.swift */,
 			);
 			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		F4FBBF3908F715E375F87016 /* Canvas */ = {
+			isa = PBXGroup;
+			children = (
+				52A30B3EB8F095D66DBEA9FF /* CanvasService.swift */,
+			);
+			path = Canvas;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -195,7 +229,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AF78A5EDF017BB70F2D16DD2 /* CanvasServiceTests.swift in Sources */,
 				1C6E0D59B33E20B672ABB610 /* CanvazTests.swift in Sources */,
+				E9652B4856C2A4796D1F5178 /* KeychainHelperTests.swift in Sources */,
 				DF7CE41508238F960684CB0C /* PlayerStateTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -204,8 +240,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9A202BCE243352AE7DFC91FD /* CanvasService.swift in Sources */,
 				678712D06A3811C24EA34B9D /* CanvazApp.swift in Sources */,
+				3D730256483BDFCD0FA73DA5 /* KeychainHelper.swift in Sources */,
 				4A9939F8CDB9B7B9F8C2A80C /* PlayerState.swift in Sources */,
+				4F0E920B0C2503994D955C7F /* SpotifyAppleScriptBridge.swift in Sources */,
+				D51DDF6FDC24496E882EBA04 /* SpotifyWebAPI.swift in Sources */,
 				1781B74F4337459A2EB2CA34 /* StatusBarController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
