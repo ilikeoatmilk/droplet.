@@ -1,11 +1,10 @@
 // Canvaz/Player/SpotifyWebAPI.swift
-import AuthenticationServices
+import AppKit
 import CryptoKit
 import Foundation
 
 @MainActor
-final class SpotifyWebAPI: NSObject {
-    // Set this to your Spotify Developer Dashboard client ID
+final class SpotifyWebAPI {
     static let clientID = "REDACTED_ROTATE_THIS_ID"
     private static let redirectURI = "canvaz://callback"
     private static let scopes = "user-read-playback-state user-modify-playback-state user-read-currently-playing user-library-read"
@@ -14,8 +13,9 @@ final class SpotifyWebAPI: NSObject {
     private let refreshTokenKey = "spotify.refresh_token"
     private let expiryKey = "spotify.token_expiry"
 
-    private var presentationAnchorWindow: ASPresentationAnchor?
-    private var authSession: ASWebAuthenticationSession?  // must be retained for duration of auth
+    // Held between openAuthURL() and handleCallback(url:)
+    private var pendingVerifier: String?
+    private var pendingContinuation: CheckedContinuation<URL, Error>?
 
     var accessToken: String? {
         get async {
@@ -36,12 +36,12 @@ final class SpotifyWebAPI: NSObject {
         (try? KeychainHelper.load(accessTokenKey)) != nil
     }
 
-    // MARK: - OAuth2 PKCE
+    // MARK: - OAuth2 PKCE (manual browser — works with Chrome, Firefox, Safari)
 
-    func authenticate(presentationAnchor: ASPresentationAnchor) async throws {
-        self.presentationAnchorWindow = presentationAnchor
+    func authenticate() async throws {
         let verifier = makeCodeVerifier()
         let challenge = makeCodeChallenge(from: verifier)
+        pendingVerifier = verifier
 
         var components = URLComponents(string: "https://accounts.spotify.com/authorize")!
         components.queryItems = [
@@ -52,27 +52,14 @@ final class SpotifyWebAPI: NSObject {
             .init(name: "code_challenge_method", value: "S256"),
             .init(name: "code_challenge", value: challenge)
         ]
+        guard let authURL = components.url else { throw URLError(.badURL) }
 
+        // Open in whatever browser the user has — Chrome, Firefox, Safari all work
+        NSWorkspace.shared.open(authURL)
+
+        // Suspend here until AppDelegate routes canvaz://callback back to handleCallback()
         let callbackURL = try await withCheckedThrowingContinuation { (cont: CheckedContinuation<URL, Error>) in
-            let session = ASWebAuthenticationSession(
-                url: components.url!,
-                callbackURLScheme: "canvaz"
-            ) { [weak self] url, error in
-                self?.authSession = nil
-                if let error {
-                    cont.resume(throwing: error)
-                } else if let url {
-                    cont.resume(returning: url)
-                } else {
-                    cont.resume(throwing: URLError(.unknown))
-                }
-            }
-            session.presentationContextProvider = self
-            // true = skip the "canvaz.app wants to use..." permission sheet.
-            // That sheet requires a real visible window; menu bar apps don't have one.
-            session.prefersEphemeralWebBrowserSession = true
-            authSession = session  // retain so ARC doesn't release it mid-auth
-            session.start()
+            pendingContinuation = cont
         }
 
         guard let code = URLComponents(url: callbackURL, resolvingAgainstBaseURL: false)?
@@ -80,6 +67,13 @@ final class SpotifyWebAPI: NSObject {
         else { throw URLError(.badServerResponse) }
 
         try await exchangeCode(code, verifier: verifier)
+    }
+
+    /// Called by AppDelegate when the OS routes canvaz://callback to the app.
+    func handleCallback(url: URL) {
+        pendingContinuation?.resume(returning: url)
+        pendingContinuation = nil
+        pendingVerifier = nil
     }
 
     // MARK: - Token Exchange
@@ -96,7 +90,6 @@ final class SpotifyWebAPI: NSObject {
             "code_verifier": verifier
         ]
         request.httpBody = body.map { "\($0.key)=\($0.value)" }.joined(separator: "&").data(using: .utf8)
-
         let (data, _) = try await URLSession.shared.data(for: request)
         try storeTokens(from: data)
     }
@@ -153,11 +146,5 @@ final class SpotifyWebAPI: NSObject {
             .replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "=", with: "")
-    }
-}
-
-extension SpotifyWebAPI: ASWebAuthenticationPresentationContextProviding {
-    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
-        presentationAnchorWindow ?? NSApplication.shared.windows.first ?? ASPresentationAnchor()
     }
 }
