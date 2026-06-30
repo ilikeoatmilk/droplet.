@@ -35,6 +35,10 @@ final class SpotifyAppleScriptBridge {
         run("tell application \"Spotify\" to set sound volume to \(v)")
     }
 
+    func seek(to position: TimeInterval) {
+        run("tell application \"Spotify\" to set player position to \(position)")
+    }
+
     // MARK: - Private
 
     private func poll() {
