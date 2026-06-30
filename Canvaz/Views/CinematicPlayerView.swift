@@ -8,19 +8,33 @@ struct CinematicPlayerView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            // Full-bleed Canvas video
+            // Full-bleed background
             CanvasPlayerView(canvasURL: state.canvasURL, artworkURL: state.artworkURL)
 
-            // Bottom gradient scrim — always black so white text is always readable
+            // Colored gradient scrim — tinted from extracted palette, always dark enough for white text
             LinearGradient(
-                colors: [.clear, .black.opacity(0.7), .black.opacity(0.92)],
-                startPoint: UnitPoint(x: 0.5, y: 0.3),
+                colors: [
+                    .clear,
+                    state.secondaryColor.opacity(0.55),
+                    state.secondaryColor.opacity(0.92)
+                ],
+                startPoint: UnitPoint(x: 0.5, y: 0.18),
                 endPoint: .bottom
             )
-            .frame(height: 500)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Blend with black so even light palettes stay dark at bottom
+            .blendMode(.multiply)
+
+            // Pure black base at the very bottom for guaranteed contrast
+            LinearGradient(
+                colors: [.clear, .black.opacity(0.55)],
+                startPoint: UnitPoint(x: 0.5, y: 0.45),
+                endPoint: .bottom
+            )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             // Content
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 18) {
                 TrackInfoView(state: state, titleSize: 28, artistSize: 15)
                 ControlsView(state: state, bridge: bridge, compact: false)
                 HStack {
@@ -29,7 +43,7 @@ struct CinematicPlayerView: View {
                 }
             }
             .padding(.horizontal, 28)
-            .padding(.bottom, 24)
+            .padding(.bottom, 28)
         }
         .frame(width: 600, height: 700)
         .background(.black)
@@ -45,6 +59,7 @@ struct CinematicPlayerView: View {
             Image(systemName: "arrow.down.right.and.arrow.up.left")
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(.white.opacity(0.7))
+                .shadow(color: .black.opacity(0.4), radius: 2)
                 .frame(width: 32, height: 32)
                 .contentShape(Rectangle())
         }

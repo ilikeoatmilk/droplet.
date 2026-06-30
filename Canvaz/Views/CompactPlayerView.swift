@@ -8,17 +8,24 @@ struct CompactPlayerView: View {
 
     var body: some View {
         ZStack {
-            // Background: canvas video or album art, full-bleed, no blur so artwork is visible
+            // Background: album art, full-bleed
             CanvasPlayerView(canvasURL: state.canvasURL, artworkURL: state.artworkURL)
 
-            // Gradient scrim: clear at top so artwork shows, dark at bottom for controls
+            // Colored gradient scrim — palette-tinted, darkens toward controls
             LinearGradient(
                 colors: [
-                    .black.opacity(0.05),
-                    .black.opacity(0.35),
-                    .black.opacity(0.82)
+                    .clear,
+                    state.secondaryColor.opacity(0.45),
+                    state.secondaryColor.opacity(0.9)
                 ],
-                startPoint: UnitPoint(x: 0.5, y: 0.25),
+                startPoint: UnitPoint(x: 0.5, y: 0.22),
+                endPoint: .bottom
+            )
+            .blendMode(.multiply)
+
+            LinearGradient(
+                colors: [.clear, .black.opacity(0.5)],
+                startPoint: UnitPoint(x: 0.5, y: 0.38),
                 endPoint: .bottom
             )
 
@@ -51,6 +58,7 @@ struct CompactPlayerView: View {
             Image(systemName: "arrow.up.left.and.arrow.down.right")
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(.white.opacity(0.7))
+                .shadow(color: .black.opacity(0.4), radius: 2)
                 .frame(width: 32, height: 32)
                 .contentShape(Rectangle())
         }

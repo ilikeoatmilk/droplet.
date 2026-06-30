@@ -19,10 +19,5 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusBarController = StatusBarController()
     }
 
-    // macOS routes canvaz://callback here after the user authorizes in the browser.
-    func application(_ application: NSApplication, open urls: [URL]) {
-        for url in urls where url.scheme == "canvaz" {
-            statusBarController?.handleCallbackURL(url)
-        }
-    }
+    func application(_ application: NSApplication, open urls: [URL]) {}
 }
