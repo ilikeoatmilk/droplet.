@@ -36,10 +36,15 @@ final class StatusBarController {
 
     private func setupButton() {
         guard let button = statusItem.button else { return }
+        // Handle both left and right mouse up in the same action
         button.action = #selector(togglePopover(_:))
-        button.sendAction(on: [.leftMouseUp])
+        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         button.target = self
+        // Do NOT set button.menu — it intercepts all clicks and kills the popover
+        updateIcon()
+    }
 
+    private func buildSettingsMenu() -> NSMenu {
         let menu = NSMenu()
         if !webAPI.isAuthenticated() {
             let connectItem = NSMenuItem(title: "Connect Spotify", action: #selector(connectSpotify), keyEquivalent: "")
@@ -52,9 +57,7 @@ final class StatusBarController {
         menu.addItem(launchItem)
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit Canvaz", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
-        statusItem.menu = nil
-        button.menu = menu
-        updateIcon()
+        return menu
     }
 
     private func startIconAnimation() {
@@ -97,10 +100,17 @@ final class StatusBarController {
     // MARK: - Popover
 
     @objc private func togglePopover(_ sender: NSStatusBarButton) {
-        if popover.isShown {
-            closePopover()
+        guard let event = NSApp.currentEvent else { return }
+        if event.type == .rightMouseUp {
+            // Show settings menu manually so left-click still opens the popover
+            let menu = buildSettingsMenu()
+            menu.popUp(positioning: nil, at: NSPoint(x: 0, y: sender.bounds.height + 4), in: sender)
         } else {
-            openPopover(sender)
+            if popover.isShown {
+                closePopover()
+            } else {
+                openPopover(sender)
+            }
         }
     }
 
