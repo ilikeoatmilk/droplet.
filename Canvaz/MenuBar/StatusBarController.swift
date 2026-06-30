@@ -212,9 +212,16 @@ final class StatusBarController {
     }
 
     @objc private func connectSpotify() {
-        guard let window = NSApp.windows.first else { return }
+        // LSUIElement apps have no regular windows; create a minimal off-screen anchor
+        let anchor = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 1, height: 1),
+            styleMask: [],
+            backing: .buffered,
+            defer: false
+        )
+        anchor.makeKeyAndOrderFront(nil)
         Task {
-            try? await webAPI.authenticate(presentationAnchor: window)
+            try? await webAPI.authenticate(presentationAnchor: anchor)
         }
     }
 
