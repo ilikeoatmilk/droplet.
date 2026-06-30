@@ -44,11 +44,14 @@ enum ColorExtractor {
         for row in 0..<gridSize {
             for col in 0..<gridSize {
                 let rect = CGRect(x: CGFloat(col) * w, y: CGFloat(row) * h, width: w, height: h)
-                let filter = CIFilter(name: "CIAreaAverage",
-                                      parameters: [kCIInputImageKey: ciImage,
-                                                   kCIInputExtentKey: CIVector(cgRect: rect)])!
+                guard let filter = CIFilter(name: "CIAreaAverage",
+                                            parameters: [kCIInputImageKey: ciImage,
+                                                         kCIInputExtentKey: CIVector(cgRect: rect)]) else { continue }
                 guard let output = filter.outputImage,
-                      let cgOut = ctx.createCGImage(output, from: output.extent),
+                      let cgOut = ctx.createCGImage(output,
+                                                    from: output.extent,
+                                                    format: .RGBA8,
+                                                    colorSpace: CGColorSpaceCreateDeviceRGB()),
                       let data = cgOut.dataProvider?.data,
                       let ptr = CFDataGetBytePtr(data) else { continue }
                 let r = CGFloat(ptr[0]) / 255.0
