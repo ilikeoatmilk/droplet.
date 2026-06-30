@@ -8,11 +8,8 @@ struct CompactPlayerView: View {
 
     var body: some View {
         ZStack {
-            // Background: canvas video plays crisp; artwork gets blur + saturation boost
+            // Background: canvas video or album art, full-bleed, no blur so artwork is visible
             CanvasPlayerView(canvasURL: state.canvasURL, artworkURL: state.artworkURL)
-                .blur(radius: state.canvasURL == nil ? 28 : 0)
-                .saturation(state.canvasURL == nil ? 1.5 : 1.0)
-                .animation(.easeOut(duration: 0.4), value: state.canvasURL == nil)
 
             // Gradient scrim: clear at top so artwork shows, dark at bottom for controls
             LinearGradient(

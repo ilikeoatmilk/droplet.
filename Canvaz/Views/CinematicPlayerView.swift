@@ -11,13 +11,13 @@ struct CinematicPlayerView: View {
             // Full-bleed Canvas video
             CanvasPlayerView(canvasURL: state.canvasURL, artworkURL: state.artworkURL)
 
-            // Bottom gradient scrim
+            // Bottom gradient scrim — always black so white text is always readable
             LinearGradient(
-                colors: [.clear, state.secondaryColor.opacity(0.95)],
-                startPoint: .top,
+                colors: [.clear, .black.opacity(0.7), .black.opacity(0.92)],
+                startPoint: UnitPoint(x: 0.5, y: 0.3),
                 endPoint: .bottom
             )
-            .frame(height: 420)
+            .frame(height: 500)
 
             // Content
             VStack(alignment: .leading, spacing: 16) {
