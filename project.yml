@@ -24,6 +24,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aiden.canvaz
+        PRODUCT_NAME: Droplet
+        PRODUCT_MODULE_NAME: Canvaz
         INFOPLIST_FILE: Canvaz/App/Info.plist
         DEVELOPMENT_TEAM: ""
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -39,6 +41,8 @@ targets:
       path: Canvaz/App/Info.plist
       properties:
         LSUIElement: true
+        CFBundleDisplayName: Droplet
+        CFBundleName: Droplet
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: false
           NSExceptionDomains:
@@ -49,7 +53,7 @@ targets:
           - CFBundleURLName: com.aiden.canvaz
             CFBundleURLSchemes:
               - canvaz
-        NSAppleEventsUsageDescription: "Canvaz controls Spotify playback using AppleScript."
+        NSAppleEventsUsageDescription: "Droplet controls Spotify playback using AppleScript."
 
   CanvazTests:
     type: bundle.unit-test
@@ -62,6 +66,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.aiden.canvaz.tests
         DEVELOPMENT_TEAM: ""
         GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Droplet.app/Contents/MacOS/Droplet
+        BUNDLE_LOADER: $(TEST_HOST)
     dependencies:
       - target: Canvaz
 

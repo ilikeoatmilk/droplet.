@@ -10,13 +10,10 @@ struct PopoverView: View {
         Group {
             if !state.isSpotifyRunning {
                 notRunningView
-            } else if state.isExpanded {
-                CinematicPlayerView(state: state, bridge: bridge)
             } else {
                 CompactPlayerView(state: state, bridge: bridge)
             }
         }
-        .animation(.spring(response: 0.4, dampingFraction: 0.82), value: state.isExpanded)
         .animation(.easeOut(duration: 0.3), value: state.isSpotifyRunning)
     }
 
@@ -29,7 +26,7 @@ struct PopoverView: View {
                 .font(.system(size: 13, design: .rounded))
                 .foregroundStyle(.white.opacity(0.5))
         }
-        .frame(width: 320, height: 420)
+        .frame(width: 320, height: 444)
         .background(.black)
     }
 }
