@@ -11,7 +11,6 @@ struct PlayerStateTests {
         #expect(state.trackName == "")
         #expect(state.progress == 0.0)
         #expect(state.canvasURL == nil)
-        #expect(state.isExpanded == false)
     }
 
     @Test func spotifyNotRunningShowsNoTrack() {

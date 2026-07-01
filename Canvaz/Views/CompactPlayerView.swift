@@ -35,33 +35,13 @@ struct CompactPlayerView: View {
                 VStack(spacing: 10) {
                     TrackInfoView(state: state)
                     ControlsView(state: state, bridge: bridge, compact: true)
-                    HStack {
-                        Spacer()
-                        expandButton
-                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
             }
         }
-        .frame(width: 320, height: 420)
+        .frame(width: 320, height: 444)
         .background(.black)
         .clipShape(RoundedRectangle(cornerRadius: 0))
-    }
-
-    private var expandButton: some View {
-        Button {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.82)) {
-                state.isExpanded = true
-            }
-        } label: {
-            Image(systemName: "arrow.up.left.and.arrow.down.right")
-                .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(.white.opacity(0.7))
-                .shadow(color: .black.opacity(0.4), radius: 2)
-                .frame(width: 32, height: 32)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
     }
 }

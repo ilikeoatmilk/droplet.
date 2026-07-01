@@ -121,8 +121,11 @@ struct ControlsView: View {
     // MARK: - Shared liquid glass components
 
     private func glassTrack(height: CGFloat) -> some View {
+        // Flat translucent fill instead of .ultraThinMaterial — the scrub bar redraws every
+        // second while playing, and backdrop-blur materials resample their background on
+        // every redraw, which is needless cost for a static-looking track.
         Capsule()
-            .fill(.ultraThinMaterial)
+            .fill(Color.white.opacity(0.14))
             .overlay(
                 Capsule()
                     .stroke(

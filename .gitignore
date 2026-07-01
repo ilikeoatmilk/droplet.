@@ -5,3 +5,7 @@
 DerivedData/
 *.xcuserdatad/
 .build/
+
+# Release packaging output
+dist/
+.DS_Store

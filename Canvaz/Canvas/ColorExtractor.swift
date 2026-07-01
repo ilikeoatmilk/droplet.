@@ -34,11 +34,15 @@ enum ColorExtractor {
 
     // MARK: - Private
 
+    // Creating a CIContext spins up a Metal/CPU rendering pipeline — expensive to redo
+    // on every track change, so it's built once and reused.
+    private static let ciContext = CIContext()
+
     private static func sample(image: CGImage, gridSize: Int) -> [(r: CGFloat, g: CGFloat, b: CGFloat)] {
         let ciImage = CIImage(cgImage: image)
         let w = CGFloat(image.width) / CGFloat(gridSize)
         let h = CGFloat(image.height) / CGFloat(gridSize)
-        let ctx = CIContext()
+        let ctx = ciContext
         var results: [(r: CGFloat, g: CGFloat, b: CGFloat)] = []
 
         for row in 0..<gridSize {
