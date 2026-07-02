@@ -42,7 +42,7 @@ The first time Droplet tries to read what's playing, macOS will also ask for per
 
 - Live album art with smooth crossfade between tracks
 - Accent color extracted from the current artwork, used throughout the UI
-- Play / pause / next / previous / seek / volume, synced with Spotify every second
+- Play / pause / next / previous / seek, synced with Spotify every second
 - Scrolling title for long track names
 - First-launch onboarding that checks whether Spotify is installed
 
