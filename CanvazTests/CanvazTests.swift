@@ -1,4 +1,3 @@
-// CanvazTests/CanvazTests.swift
 import Testing
 
 @Suite("Canvaz smoke tests")

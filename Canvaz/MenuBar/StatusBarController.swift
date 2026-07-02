@@ -1,9 +1,7 @@
-// Canvaz/MenuBar/StatusBarController.swift
 import AppKit
 import SwiftUI
 import ServiceManagement
 
-// Proxy object so CADisplayLink can call into a @MainActor class safely.
 private final class DisplayProxy: NSObject {
     nonisolated(unsafe) var onTick: ((CFTimeInterval) -> Void)?
     @objc func tick(_ link: CADisplayLink) { onTick?(link.timestamp) }
@@ -18,13 +16,11 @@ final class StatusBarController {
     private let bridge: SpotifyAppleScriptBridge
     private var trackDidChangeObserver: NSObjectProtocol?
 
-    // Icon animation — driven by CADisplayLink for a true 60fps redraw
     private var displayLink: CADisplayLink?
     private var displayProxy: DisplayProxy?
     private var iconPhase: Double = 0
     private var iconLastTime: CFTimeInterval = 0
 
-    // Popover show/hide blur dissolve
     private let dissolveBlurRadius: CGFloat = 22
     private let dissolveDuration: CFTimeInterval = 0.3
 
@@ -33,7 +29,7 @@ final class StatusBarController {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         popover = NSPopover()
         popover.behavior = .transient
-        popover.animates = false // replaced with a custom blur dissolve below
+        popover.animates = false
         popover.contentViewController = NSHostingController(
             rootView: PopoverView(state: state, bridge: bridge)
         )
@@ -43,8 +39,6 @@ final class StatusBarController {
         bridge.startPolling()
         startIconAnimation()
     }
-
-    // MARK: - Button + Icon
 
     private func setupButton() {
         guard let button = statusItem.button else { return }
@@ -70,7 +64,6 @@ final class StatusBarController {
             MainActor.assumeIsolated { self?.tickIcon(timestamp: timestamp) }
         }
         let link = CADisplayLink(target: proxy, selector: #selector(DisplayProxy.tick(_:)))
-        // True 60fps while actually animating; paused (zero wakeups) otherwise — see observePlaybackState().
         link.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 60, preferred: 60)
         link.add(to: .main, forMode: .common)
         link.isPaused = !state.isPlaying
@@ -80,8 +73,6 @@ final class StatusBarController {
         observePlaybackState()
     }
 
-    // Starts/stops the display link based on isPlaying, instead of letting it run forever
-    // at full rate just to early-return on every frame while paused.
     private func observePlaybackState() {
         withObservationTracking {
             _ = state.isPlaying
@@ -100,7 +91,6 @@ final class StatusBarController {
     }
 
     private func tickIcon(timestamp: CFTimeInterval) {
-        // Clamp dt so a long pause doesn't jump the phase once resumed
         let dt = iconLastTime == 0 ? 0 : min(timestamp - iconLastTime, 0.1)
         iconLastTime = timestamp
         iconPhase += dt * 2.0
@@ -130,8 +120,6 @@ final class StatusBarController {
         image.isTemplate = true
         statusItem.button?.image = image
     }
-
-    // MARK: - Popover
 
     @objc private func togglePopover(_ sender: NSStatusBarButton) {
         guard let event = NSApp.currentEvent else { return }
@@ -191,8 +179,6 @@ final class StatusBarController {
         animateBlur(on: contentView, from: 0, to: dissolveBlurRadius, duration: dissolveDuration * 0.75)
     }
 
-    // MARK: - Blur dissolve helpers
-
     private func applyBlur(to view: NSView, radius: CGFloat) {
         view.wantsLayer = true
         guard let layer = view.layer else { return }
@@ -213,8 +199,6 @@ final class StatusBarController {
         layer.setValue(to, forKeyPath: "filters.dissolveBlur.inputRadius")
     }
 
-    // MARK: - Observers
-
     private func setupObservers() {
         trackDidChangeObserver = NotificationCenter.default.addObserver(
             forName: .spotifyTrackDidChange,
@@ -226,10 +210,7 @@ final class StatusBarController {
         }
     }
 
-    // MARK: - Color extraction from artwork
-
     private func refreshColors() async {
-        // Small delay so artworkURL is set after the track change notification
         try? await Task.sleep(for: .milliseconds(300))
         guard let artURL = state.artworkURL,
               let (data, _) = try? await URLSession.shared.data(from: artURL),

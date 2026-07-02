@@ -1,4 +1,3 @@
-// Canvaz/Player/SpotifyAppleScriptBridge.swift
 import AppKit
 
 @MainActor
@@ -6,14 +5,8 @@ final class SpotifyAppleScriptBridge {
     private weak var state: PlayerState?
     private var timer: Timer?
 
-    // AppleScript execution runs on this dedicated background queue so a slow or
-    // unresponsive Spotify can't stall the main thread/UI during the 1s poll.
-    // The cached NSAppleScript instances below are only ever read (executed),
-    // never mutated after init, and this queue is serial, so concurrent access
-    // from here is safe despite the properties being declared on a @MainActor type.
     private let scriptQueue = DispatchQueue(label: "com.aiden.canvaz.applescript", qos: .utility)
 
-    // Compiled once instead of re-parsed from source text on every call/poll tick.
     private nonisolated(unsafe) let pollScript = NSAppleScript(source: """
     tell application "Spotify"
         set tName to name of current track
@@ -49,8 +42,6 @@ final class SpotifyAppleScriptBridge {
         timer = nil
     }
 
-    // MARK: - Commands
-
     func play() { run(playScript) }
     func pause() { run(pauseScript) }
     func nextTrack() { run(nextScript) }
@@ -64,8 +55,6 @@ final class SpotifyAppleScriptBridge {
     func seek(to position: TimeInterval) {
         run(NSAppleScript(source: "tell application \"Spotify\" to set player position to \(position)"))
     }
-
-    // MARK: - Private
 
     private func poll() async {
         guard let state else { return }
@@ -81,13 +70,10 @@ final class SpotifyAppleScriptBridge {
 
         let newURI = parts[6]
         let trackChanged = newURI != state.trackURI
-        let newDuration = (Double(parts[3]) ?? 0) / 1000.0  // AppleScript returns ms
+        let newDuration = (Double(parts[3]) ?? 0) / 1000.0
         let newProgress = (Double(parts[4]) ?? 0) / max(newDuration, 1)
         let newIsPlaying = parts[5] == "playing"
 
-        // @Observable invalidates every view reading a property on assignment, even when
-        // the new value is identical — diffing here avoids needlessly re-rendering views
-        // (e.g. the track title) on every poll tick when nothing has actually changed.
         if !state.isSpotifyRunning { state.isSpotifyRunning = true }
         if state.trackName != parts[0] { state.trackName = parts[0] }
         if state.artistName != parts[1] { state.artistName = parts[1] }
@@ -100,7 +86,6 @@ final class SpotifyAppleScriptBridge {
             state.artworkURL = artURL
         }
 
-        // Notify track change for Canvas refresh — post via NotificationCenter
         if trackChanged {
             NotificationCenter.default.post(
                 name: .spotifyTrackDidChange,
@@ -138,9 +123,6 @@ final class SpotifyAppleScriptBridge {
     }
 }
 
-// NSAppleScript isn't Sendable, but executions are confined to a single serial queue
-// and the script objects are never mutated after creation, so crossing the queue
-// boundary here is safe in practice even though the compiler can't verify it.
 private struct UncheckedBox<T>: @unchecked Sendable {
     let value: T
     init(_ value: T) { self.value = value }

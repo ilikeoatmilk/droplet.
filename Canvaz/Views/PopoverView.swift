@@ -1,4 +1,3 @@
-// Canvaz/Views/PopoverView.swift
 import SwiftUI
 
 @MainActor

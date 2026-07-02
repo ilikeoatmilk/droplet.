@@ -1,8 +1,6 @@
-// Canvaz/App/OnboardingWindowController.swift
 import AppKit
 import SwiftUI
 
-// Borderless windows can't become key by default, which would block button clicks.
 private final class OnboardingPanel: NSWindow {
     override var canBecomeKey: Bool { true }
 }

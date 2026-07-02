@@ -1,4 +1,3 @@
-// Canvaz/Views/TrackInfoView.swift
 import SwiftUI
 
 @MainActor
