@@ -1,4 +1,14 @@
-# Droplet
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
+    <img alt="Droplet" src="assets/logo-light.png" width="360">
+  </picture>
+</p>
+
+<p align="center">
+  <img alt="" src="assets/banner-scroll.svg" width="100%">
+</p>
 
 A tiny macOS menu bar player for Spotify — live album art, colors extracted from the artwork, and playback controls, all from a single click on the menu bar.
 
@@ -33,7 +43,6 @@ The first time Droplet tries to read what's playing, macOS will also ask for per
 - Live album art with smooth crossfade between tracks
 - Accent color extracted from the current artwork, used throughout the UI
 - Play / pause / next / previous / seek / volume, synced with Spotify every second
-- Liked Songs — heart icon shows and toggles whether the current track is saved
 - Scrolling title for long track names
 - First-launch onboarding that checks whether Spotify is installed
 
