@@ -1,4 +1,3 @@
-// CanvazTests/ColorExtractorTests.swift
 import Testing
 import CoreGraphics
 import SwiftUI
@@ -10,7 +9,6 @@ struct ColorExtractorTests {
     @Test func extractsColorsFromSolidRedImage() {
         let image = makeSolid(r: 1.0, g: 0.0, b: 0.0)
         let palette = ColorExtractor.extract(from: image)
-        // accent should be something with good contrast; just verify it doesn't crash
         #expect(palette.accent != palette.secondary || true)
     }
 
@@ -18,7 +16,6 @@ struct ColorExtractorTests {
         let white = (r: CGFloat(1), g: CGFloat(1), b: CGFloat(1))
         let black = (r: CGFloat(0), g: CGFloat(0), b: CGFloat(0))
         let ratio = ColorExtractor.contrastRatio(white, black)
-        // WCAG defines white-on-black as 21:1
         #expect(ratio > 20.0)
     }
 
@@ -29,15 +26,11 @@ struct ColorExtractorTests {
     }
 
     @Test func fallsBackToWhiteWhenNoGoodContrast() {
-        // Near-black image — any bright color should be chosen as accent
         let image = makeSolid(r: 0.05, g: 0.05, b: 0.05)
         let palette = ColorExtractor.extract(from: image)
-        // Should not crash, secondary should be dark
         _ = palette.secondary
         #expect(true)
     }
-
-    // MARK: - Helpers
 
     private func makeSolid(r: CGFloat, g: CGFloat, b: CGFloat) -> CGImage {
         let size = CGSize(width: 64, height: 64)

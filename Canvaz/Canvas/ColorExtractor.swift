@@ -1,11 +1,8 @@
-// Canvaz/Canvas/ColorExtractor.swift
 import CoreImage
 import CoreGraphics
 import SwiftUI
 
 enum ColorExtractor {
-
-    // MARK: - Public
 
     static func extract(from image: CGImage) -> (accent: Color, secondary: Color) {
         let samples = sample(image: image, gridSize: 4)
@@ -21,8 +18,6 @@ enum ColorExtractor {
                 Color(red: secondary.r, green: secondary.g, blue: secondary.b))
     }
 
-    // MARK: - Contrast (WCAG 2.1)
-
     static func contrastRatio(
         _ c1: (r: CGFloat, g: CGFloat, b: CGFloat),
         _ c2: (r: CGFloat, g: CGFloat, b: CGFloat)
@@ -32,10 +27,6 @@ enum ColorExtractor {
         return l1 > l2 ? l1 / l2 : l2 / l1
     }
 
-    // MARK: - Private
-
-    // Creating a CIContext spins up a Metal/CPU rendering pipeline — expensive to redo
-    // on every track change, so it's built once and reused.
     private static let ciContext = CIContext()
 
     private static func sample(image: CGImage, gridSize: Int) -> [(r: CGFloat, g: CGFloat, b: CGFloat)] {

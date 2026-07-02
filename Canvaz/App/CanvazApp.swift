@@ -1,4 +1,3 @@
-// Canvaz/App/CanvazApp.swift
 import SwiftUI
 
 @main

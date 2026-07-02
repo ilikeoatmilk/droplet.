@@ -1,4 +1,3 @@
-// Canvaz/Views/CompactPlayerView.swift
 import SwiftUI
 
 @MainActor
@@ -8,10 +7,8 @@ struct CompactPlayerView: View {
 
     var body: some View {
         ZStack {
-            // Background: album art, full-bleed
             CanvasPlayerView(canvasURL: state.canvasURL, artworkURL: state.artworkURL)
 
-            // Colored gradient scrim — palette-tinted, darkens toward controls
             LinearGradient(
                 colors: [
                     .clear,
@@ -29,7 +26,6 @@ struct CompactPlayerView: View {
                 endPoint: .bottom
             )
 
-            // Content pinned to bottom
             VStack(spacing: 0) {
                 Spacer()
                 VStack(spacing: 10) {

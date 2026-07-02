@@ -1,4 +1,3 @@
-// Canvaz/Canvas/CanvasPlayerView.swift
 import AVKit
 import SwiftUI
 
@@ -52,8 +51,6 @@ final class CanvasNSView: NSView {
         }
     }
 
-    // MARK: - Private
-
     private func showVideo(url: URL) {
         imageTask?.cancel()
         imageTask = nil
@@ -87,7 +84,6 @@ final class CanvasNSView: NSView {
         imageTask?.cancel()
         imageTask = nil
 
-        // Stop and remove video
         player?.pause()
         player = nil
         looper = nil
@@ -104,7 +100,6 @@ final class CanvasNSView: NSView {
             return
         }
 
-        // Create incoming layer at opacity 0
         let incoming = CALayer()
         incoming.frame = bounds
         incoming.contentsGravity = .resizeAspectFill

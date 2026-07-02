@@ -1,4 +1,3 @@
-// Canvaz/Views/ControlsView.swift
 import SwiftUI
 
 @MainActor
@@ -15,8 +14,6 @@ struct ControlsView: View {
         }
     }
 
-    // MARK: - Liquid Glass Scrub Bar
-
     private var scrubBar: some View {
         VStack(spacing: 5) {
             GeometryReader { geo in
@@ -26,16 +23,13 @@ struct ControlsView: View {
                 let thumbD: CGFloat = compact ? 14 : 16
 
                 ZStack(alignment: .leading) {
-                    // Glass track
                     glassTrack(height: trackH)
 
-                    // Glowing accent fill
                     Capsule()
                         .fill(state.accentColor)
                         .frame(width: max(fillW, trackH), height: trackH)
                         .shadow(color: state.accentColor.opacity(0.7), radius: 5)
 
-                    // Sphere thumb
                     sphereThumb(size: thumbD, accentColor: state.accentColor)
                         .offset(x: max(0, fillW - thumbD / 2))
                 }
@@ -63,8 +57,6 @@ struct ControlsView: View {
         }
     }
 
-    // MARK: - Buttons
-
     private var buttonsRow: some View {
         HStack(spacing: compact ? 20 : 36) {
             controlButton("backward.end.fill", size: compact ? 18 : 22) { bridge.previousTrack() }
@@ -74,8 +66,6 @@ struct ControlsView: View {
             controlButton("forward.end.fill", size: compact ? 18 : 22) { bridge.nextTrack() }
         }
     }
-
-    // MARK: - Liquid Glass Volume
 
     private var volumeRow: some View {
         HStack(spacing: 10) {
@@ -118,12 +108,7 @@ struct ControlsView: View {
         }
     }
 
-    // MARK: - Shared liquid glass components
-
     private func glassTrack(height: CGFloat) -> some View {
-        // Flat translucent fill instead of .ultraThinMaterial — the scrub bar redraws every
-        // second while playing, and backdrop-blur materials resample their background on
-        // every redraw, which is needless cost for a static-looking track.
         Capsule()
             .fill(Color.white.opacity(0.14))
             .overlay(
@@ -154,8 +139,6 @@ struct ControlsView: View {
             .shadow(color: .black.opacity(0.28), radius: 3, x: 0, y: 1.5)
             .shadow(color: accentColor.opacity(0.45), radius: 6)
     }
-
-    // MARK: - Control button
 
     private func controlButton(_ name: String, size: CGFloat = 18, action: @escaping () -> Void) -> some View {
         Button(action: action) {

@@ -1,4 +1,3 @@
-// Canvaz/Views/OnboardingView.swift
 import SwiftUI
 import AppKit
 
@@ -45,7 +44,6 @@ struct OnboardingView: View {
                 .stroke(Color.white.opacity(0.12), lineWidth: 1)
         )
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
-            // Re-check in case the user installed Spotify while this window was in the background.
             isSpotifyInstalled = Self.checkSpotifyInstalled()
         }
     }

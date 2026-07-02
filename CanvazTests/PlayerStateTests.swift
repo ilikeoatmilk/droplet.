@@ -1,4 +1,3 @@
-// CanvazTests/PlayerStateTests.swift
 import Testing
 @testable import Canvaz
 

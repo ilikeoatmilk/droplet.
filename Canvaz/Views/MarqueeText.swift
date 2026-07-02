@@ -1,7 +1,5 @@
-// Canvaz/Views/MarqueeText.swift
 import SwiftUI
 
-// Scrolls its text horizontally only when it's too wide to fit; otherwise sits still.
 @MainActor
 struct MarqueeText: View {
     let text: String
