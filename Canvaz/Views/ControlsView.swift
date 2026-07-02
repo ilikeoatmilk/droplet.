@@ -39,6 +39,10 @@ struct ControlsView: View {
                     DragGesture(minimumDistance: 0)
                         .onChanged { value in
                             let r = max(0, min(1, value.location.x / geo.size.width))
+                            state.progress = r
+                        }
+                        .onEnded { value in
+                            let r = max(0, min(1, value.location.x / geo.size.width))
                             bridge.seek(to: r * state.duration)
                         }
                 )

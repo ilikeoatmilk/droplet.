@@ -1,6 +1,5 @@
 import AppKit
 import SwiftUI
-import ServiceManagement
 
 private final class DisplayProxy: NSObject {
     nonisolated(unsafe) var onTick: ((CFTimeInterval) -> Void)?
@@ -50,10 +49,6 @@ final class StatusBarController {
 
     private func buildSettingsMenu() -> NSMenu {
         let menu = NSMenu()
-        let launchItem = NSMenuItem(title: "Launch at Login", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
-        launchItem.target = self
-        menu.addItem(launchItem)
-        menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit Droplet", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         return menu
     }
@@ -222,14 +217,6 @@ final class StatusBarController {
             state.accentColor = palette.accent
             state.secondaryColor = palette.secondary
         }
-    }
-
-    @objc private func toggleLaunchAtLogin() {
-        let service = SMAppService.mainApp
-        do {
-            if service.status == .enabled { try service.unregister() }
-            else { try service.register() }
-        } catch {}
     }
 
     nonisolated deinit {
