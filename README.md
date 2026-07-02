@@ -11,7 +11,7 @@ Droplet is a menu bar utility only — it has no Dock icon and doesn't appear in
 
 ## Download
 
-Grab the latest build from the [Releases](../../releases) page, unzip it, and drag `Droplet.app` to `/Applications`.
+Grab the latest `Droplet.dmg` from the [Releases](../../releases) page, open it, and drag `Droplet.app` onto the `Applications` shortcut inside.
 
 ### First launch (important)
 

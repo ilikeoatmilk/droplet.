@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds Droplet in Release configuration, ad-hoc signs it, and zips it into
-# dist/Droplet.zip, ready to attach to a GitHub Release.
+# Builds Droplet in Release configuration, ad-hoc signs it, and packages it into
+# dist/Droplet.dmg, ready to attach to a GitHub Release.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,7 +13,8 @@ echo "==> Regenerating Xcode project"
 xcodegen generate
 
 BUILD_DIR="$(mktemp -d)"
-trap 'rm -rf "$BUILD_DIR"' EXIT
+DMG_STAGING="$(mktemp -d)"
+trap 'rm -rf "$BUILD_DIR" "$DMG_STAGING"' EXIT
 
 echo "==> Building Release configuration"
 xcodebuild \
@@ -32,9 +33,12 @@ fi
 echo "==> Ad-hoc signing"
 codesign --sign - --force --deep "$APP_PATH"
 
-echo "==> Packaging"
-mkdir -p dist
-rm -f dist/Droplet.zip
-ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" dist/Droplet.zip
+echo "==> Building disk image"
+cp -R "$APP_PATH" "$DMG_STAGING/Droplet.app"
+ln -s /Applications "$DMG_STAGING/Applications"
 
-echo "==> Done: dist/Droplet.zip"
+mkdir -p dist
+rm -f dist/Droplet.dmg
+hdiutil create -volname "Droplet" -srcfolder "$DMG_STAGING" -ov -format UDZO dist/Droplet.dmg
+
+echo "==> Done: dist/Droplet.dmg"
